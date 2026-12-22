@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYAL CAFE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #17120f;
+    color: white;
+}
+
+header {
+    background: #241a14;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #d8ad70;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(#0009, #0009),
+    url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1600")
+    center/cover;
+}
+
+.hero h1 {
+    font-size: 58px;
+    color: #e8c18c;
+}
+
+.hero p {
+    font-size: 20px;
+}
+
+button {
+    background: #c69a60;
+    color: #21170e;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #edc995;
+}
+
+.menu {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.menu h2 {
+    font-size: 35px;
+    color: #e8c18c;
+}
+.cards {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 35px auto 0;
+    width: 100%;
+}
+
+.card {
+    background: #2a201a;
+    border-radius: 15px;
+    overflow: hidden;
+    width: 280px;
+    padding-bottom: 20px;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #e8c18c;
+}
+
+.price {
+    color: #d8ad70;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.about {
+    text-align: center;
+    padding: 60px 20px;
+    background: #241a14;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #aaa;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+/* Красивые кнопки */
+button {
+    background: linear-gradient(135deg, #d4af37, #f5d76e);
+    color: #2b160b;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 5px;
+}
+
+/* Эффект при наведении */
+button:hover {
+    background: linear-gradient(135deg, #f5d76e, #d4af37);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Эффект при нажатии */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Удобные кнопки удаления */
+#cart-items button {
+    background: #8b2929;
+    color: white;
+    padding: 8px 14px;
+}
+
+/* Кнопка оформления заказа */
+#cart button {
+    padding: 14px 28px;
+    font-size: 16px;
+}
+.card .price {
+    margin-bottom: 15px;
+}
+
+.card button {
+    display: block;
+    margin: 15px auto 0;
+}
+.cart {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+    background: #2b1b12;
+    border: 2px solid #d4af37;
+    border-radius: 20px;
+}
+
+#cart-items p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+/* Версия для телефонов */
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .menu {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .cart {
+        width: 90%;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+
+    #cart-items p {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    button {
+        padding: 12px 18px;
+    }
+}
+#order-form input {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 10px auto;
+    padding: 14px;
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+    background: #17120f;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+#order-form input:focus {
+    border-color: #f5d76e;
+    box-shadow: 0 0 10px #d4af3766;
+}
+
+#order-form h3 {
+    color: #e8c18c;
+}
+.success-window {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+
+.success-box {
+    background: #2b1b12;
+    border: 2px solid #d4af37;
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 0 30px #d4af3766;
+}
+
+.success-box h2 {
+    color: #e8c18c;
+}
+
+.success-icon {
+    font-size: 55px;
+    color: #d4af37;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ROYAL CAFE</div>
+
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#menu">Меню</a>
+        <a href="#about">О нас</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>ROYAL CAFE</h1>
+    <p>Место, где вкус встречается с уютом</p>
+    <button onclick="document.getElementById('menu').scrollIntoView()">
+        Посмотреть меню
+    </button>
+</section>
+
+<section class="menu" id="menu">
+    <h2>Наше меню</h2>
+    <div class="categories">
+    <button onclick="filterMenu('all')">Все блюда</button>
+    <button onclick="filterMenu('coffee')">☕ Кофе</button>
+    <button onclick="filterMenu('drinks')">🥤 Напитки</button>
+    <button onclick="filterMenu('dessert')">🍰 Десерты</button>
+    <button onclick="filterMenu('breakfast')">🍳 Завтраки</button>
+    <button onclick="filterMenu('pizza')">🍕 Пицца</button>
+    <button onclick="filterMenu('rolls')">🍣 Роллы</button>
+    <button onclick="filterMenu('salty')">🥪 Солёное</button>
+</div>
+<div class="cards">
+<div class="card" data-category="coffee">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600">
+    <h3>Капучино</h3>
+    <p>Ароматный кофе с молочной пенкой</p>
+    <div class="price">85 грн</div>
+    <button onclick="addToCart('Капучино', 85)">В корзину</button>
+</div>
+<div class="card" data-category="dessert">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600">
+    <h3>Шоколадный торт</h3>
+    <p>Нежный десерт с шоколадом</p>
+    <div class="price">120 грн</div>
+    <button onclick="addToCart('Шоколадный торт', 120)">В корзину</button>
+</div>
+<div class="card" data-category="breakfast">
+    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600">
+    <h3>Завтрак</h3>
+    <p>Вкусный завтрак на каждый день</p>
+    <div class="price">160 грн</div>
+    <button onclick="addToCart('Завтрак', 160)">В корзину</button>
+</div>
+
+<!-- КОФЕ -->
+<div class="card" data-category="coffee">
+    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600">
+    <h3>Латте</h3>
+    <p>Кофе с молоком</p>
+    <div class="price">95 грн</div>
+    <button onclick="addToCart('Латте', 95)">В корзину</button>
+</div>
+
+<div class="card" data-category="coffee">
+    <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600">
+    <h3>Эспрессо</h3>
+    <p>Крепкий классический кофе</p>
+    <div class="price">60 грн</div>
+    <button onclick="addToCart('Эспрессо', 60)">В корзину</button>
+</div>
+
+<div class="card" data-category="coffee">
+    <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600">
+    <h3>Американо</h3>
+    <p>Классический чёрный кофе</p>
+    <div class="price">65 грн</div>
+    <button onclick="addToCart('Американо', 65)">В корзину</button>
+</div>
+
+<div class="card" data-category="coffee">
+    <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=600">
+    <h3>Мокачино</h3>
+    <p>Кофе с шоколадом</p>
+    <div class="price">105 грн</div>
+    <button onclick="addToCart('Мокачино', 105)">В корзину</button>
+</div>
+
+<!-- ДЕСЕРТЫ -->
+<div class="card" data-category="dessert">
+    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600">
+    <h3>Чизкейк</h3>
+    <p>Сливочный нежный десерт</p>
+    <div class="price">140 грн</div>
+    <button onclick="addToCart('Чизкейк', 140)">В корзину</button>
+</div>
+
+<div class="card" data-category="dessert">
+    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600">
+    <h3>Тирамису</h3>
+    <p>Итальянский десерт</p>
+    <div class="price">150 грн</div>
+    <button onclick="addToCart('Тирамису', 150)">В корзину</button>
+</div>
+
+<div class="card" data-category="dessert">
+    <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=600">
+    <h3>Эклеры</h3>
+    <p>Пирожные с кремом</p>
+    <div class="price">100 грн</div>
+    <button onclick="addToCart('Эклеры', 100)">В корзину</button>
+</div>
+
+<!-- ЗАВТРАКИ -->
+<div class="card" data-category="breakfast">
+    <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600">
+    <h3>Блины</h3>
+    <p>Домашние румяные блины</p>
+    <div class="price">110 грн</div>
+    <button onclick="addToCart('Блины', 110)">В корзину</button>
+</div>
+
+<div class="card" data-category="breakfast">
+    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600">
+    <h3>Омлет</h3>
+    <p>Омлет с овощами</p>
+    <div class="price">120 грн</div>
+    <button onclick="addToCart('Омлет', 120)">В корзину</button>
+</div>
+
+<div class="card" data-category="breakfast">
+    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600">
+    <h3>Сырники</h3>
+    <p>Сырники со сметаной</p>
+    <div class="price">130 грн</div>
+    <button onclick="addToCart('Сырники', 130)">В корзину</button>
+</div>
+
+<div class="card" data-category="breakfast">
+    <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600">
+    <h3>Французские тосты</h3>
+    <p>Тосты с ягодами</p>
+    <div class="price">125 грн</div>
+    <button onclick="addToCart('Французские тосты', 125)">В корзину</button>
+</div>
+
+<!-- НАПИТКИ -->
+<div class="card" data-category="drinks">
+    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600">
+    <h3>Лимонад</h3>
+    <p>Освежающий лимонад</p>
+    <div class="price">75 грн</div>
+    <button onclick="addToCart('Лимонад', 75)">В корзину</button>
+</div>
+
+<div class="card" data-category="drinks">
+    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600">
+    <h3>Апельсиновый сок</h3>
+    <p>Апельсиновый напиток</p>
+    <div class="price">85 грн</div>
+    <button onclick="addToCart('Апельсиновый сок', 85)">В корзину</button>
+</div>
+
+<div class="card" data-category="drinks">
+    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600">
+    <h3>Молочный коктейль</h3>
+    <p>Ванильный коктейль</p>
+    <div class="price">100 грн</div>
+    <button onclick="addToCart('Молочный коктейль', 100)">В корзину</button>
+</div>
+
+<div class="card" data-category="drinks">
+    <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600">
+    <h3>Холодный чай</h3>
+    <p>Освежающий чай</p>
+    <div class="price">70 грн</div>
+    <button onclick="addToCart('Холодный чай', 70)">В корзину</button>
+</div>
+
+<!-- ПИЦЦА -->
+<div class="card" data-category="pizza">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600">
+    <h3>Пепперони</h3>
+    <p>Пицца с сыром и пепперони</p>
+    <div class="price">220 грн</div>
+    <button onclick="addToCart('Пепперони', 220)">В корзину</button>
+</div>
+
+<div class="card" data-category="pizza">
+    <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600">
+    <h3>Маргарита</h3>
+    <p>Томаты, сыр и соус</p>
+    <div class="price">190 грн</div>
+    <button onclick="addToCart('Маргарита', 190)">В корзину</button>
+</div>
+
+<div class="card" data-category="pizza">
+    <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600">
+    <h3>Пицца с грибами</h3>
+    <p>Грибы и сыр</p>
+    <div class="price">210 грн</div>
+    <button onclick="addToCart('Пицца с грибами', 210)">В корзину</button>
+</div>
+
+<!-- РОЛЛЫ -->
+<div class="card" data-category="rolls">
+    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600">
+    <h3>Филадельфия</h3>
+    <p>Роллы с лососем и сыром</p>
+    <div class="price">240 грн</div>
+    <button onclick="addToCart('Филадельфия', 240)">В корзину</button>
+</div>
+
+<div class="card" data-category="rolls">
+    <img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=600">
+    <h3>Калифорния</h3>
+    <p>Роллы с рисом и начинкой</p>
+    <div class="price">210 грн</div>
+    <button onclick="addToCart('Калифорния', 210)">В корзину</button>
+</div>
+
+<div class="card" data-category="rolls">
+    <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600">
+    <h3>Темпура</h3>
+    <p>Тёплые хрустящие роллы</p>
+    <div class="price">240 грн</div>
+    <button onclick="addToCart('Темпура', 240)">В корзину</button>
+</div>
+
+<!-- СОЛЁНОЕ -->
+<div class="card" data-category="salty">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58af?w=600">
+    <h3>Чизбургер</h3>
+    <p>Бургер с сыром</p>
+    <div class="price">170 грн</div>
+    <button onclick="addToCart('Чизбургер', 170)">В корзину</button>
+</div>
+
+<div class="card" data-category="salty">
+    <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=600">
+    <h3>Картофель фри</h3>
+    <p>Хрустящий картофель</p>
+    <div class="price">90 грн</div>
+    <button onclick="addToCart('Картофель фри', 90)">В корзину</button>
+</div>
+
+<div class="card" data-category="salty">
+    <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600">
+    <h3>Сэндвич</h3>
+    <p>Сыр и овощи</p>
+    <div class="price">120 грн</div>
+    <button onclick="addToCart('Сэндвич', 120)">В корзину</button>
+</div>
+
+</div>
+    
+    </div>
+</section><section id="cart" class="cart">
+    <h2>🛒 Моя корзина</h2>
+    <div id="cart-items">Корзина пуста</div>
+    <h3 id="cart-total">Итого: 0 грн</h3>
+    <button onclick="checkout()">Оформить заказ</button><div id="order-form" style="display: none; margin-top: 20px;">
+    <h3>Оформление заказа</h3>
+
+    <input id="customer-name" type="text"
+        placeholder="Ваше имя">
+
+    <br><br>
+
+    <input id="customer-phone" type="tel"
+        placeholder="Ваш телефон">
+
+    <br><br>
+
+    <input id="customer-address" type="text"
+        placeholder="Ваш адрес">
+
+    <br><br>
+
+    <button onclick="confirmOrder()">
+        Подтвердить заказ
+    </button>
+</div>
+</section>
+<div id="success-window" class="success-window">
+    <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h2>Спасибо за заказ!</h2>
+        <p id="success-message">Ваш заказ принят!</p>
+        <button onclick="closeSuccess()">Отлично!</button>
+    </div>
+</div>
+<section class="about" id="about">
+    <h2>О нашем кафе</h2>
+    <p>ROYAL CAFE — уютное место для отдыха и вкусной еды.</p>
+    <p>Ждём вас в гости!</p>
+</section>
+
+<footer>
+    © 2026 ROYAL CAFE | Демонстрационный проект
+</footer>
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    let existingItem = cart.find(item => item.name === name);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+    let items = document.getElementById("cart-items");
+    let total = 0;
+
+    items.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+
+        items.innerHTML += `
+            <p>
+                ${item.name} — ${item.price} грн
+                <button onclick="changeQuantity(${index}, -1)">−</button>
+                ${item.quantity}
+                <button onclick="changeQuantity(${index}, 1)">+</button>
+                <button onclick="removeFromCart(${index})">Удалить</button>
+            </p>
+        `;
+    });
+
+    document.getElementById("cart-total").innerText =
+        "Итого: " + total + " грн";
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+}
+function checkout() {
+    if (cart.length === 0) {
+        alert("Сначала добавьте блюдо в корзину!");
+        return;
+    }
+
+    document.getElementById("order-form").style.display = "block";
+}
+
+function confirmOrder() {
+    let name = document.getElementById("customer-name").value.trim();
+    let phone = document.getElementById("customer-phone").value.trim();
+    let address = document.getElementById("customer-address").value.trim();
+
+    if (!name || !phone || !address) {
+        alert("Заполните все поля!");
+        return;
+    }
+
+    let total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("success-message").innerText =
+    "Спасибо, " + name + "! Ваш заказ на " + total + " грн принят!";
+
+document.getElementById("success-window").style.display = "flex";
+
+    cart = [];
+    updateCart();
+
+    document.getElementById("order-form").style.display = "none";
+    document.getElementById("customer-name").value = "";
+    document.getElementById("customer-phone").value = "";
+    document.getElementById("customer-address").value = "";
+}
+function closeSuccess() {
+    document.getElementById("success-window").style.display = "none";
+}
+function filterMenu(category) {
+    let cards = document.querySelectorAll(".cards .card");
+
+    cards.forEach(card => {
+        let cardCategory = card.getAttribute("data-category");
+
+        if (category === "all" || cardCategory === category) {
+            card.style.display = "";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+</script>
+</body>
+</html>
